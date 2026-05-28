@@ -10,6 +10,17 @@ export const metadata = {
 export const revalidate = 604800;
 
 // Get source-specific color classes
+const featuredMediaHighlights = [
+    {
+        source: "Oceanographic Magazine",
+        title: "Epaulette shark research in Oceanographic Magazine",
+        description:
+            "A feature story on RummerLab’s long-running epaulette shark research, highlighting climate change, reef shark physiology, and accessible ocean science.",
+        href: "/media/oceanographic-magazine-issue-21-october-2021.pdf",
+        date: "October 2021"
+    }
+];
+
 function getSourceColors(sourceType: string): { bgColor: string; textColor: string } {
     switch (sourceType) {
         case 'The Conversation':
@@ -49,6 +60,50 @@ export default async function MediaPage() {
                     Featured interviews, news coverage, and public engagement in marine science and conservation.
                 </p>
             </div>
+
+            {/* Featured Highlights */}
+            <section
+                className="max-w-4xl mx-auto mb-12"
+                aria-labelledby="featured-media-highlights"
+            >
+                <h2
+                    id="featured-media-highlights"
+                    className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-6"
+                >
+                    Featured Media Highlights
+                </h2>
+                <div className="grid gap-6">
+                    {featuredMediaHighlights.map((highlight) => (
+                        <article
+                            key={highlight.href}
+                            className="bg-white dark:bg-gray-800 rounded-lg shadow-xs overflow-hidden border border-gray-100 dark:border-gray-700"
+                        >
+                            <div className="p-6">
+                                <span className="inline-block px-2 py-1 text-sm font-medium bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-sm mb-4">
+                                    {highlight.source}
+                                </span>
+                                <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">
+                                    <a
+                                        href={highlight.href}
+                                        className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`Open PDF: ${highlight.title}`}
+                                    >
+                                        {highlight.title}
+                                    </a>
+                                </h3>
+                                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                                    {highlight.description}
+                                </p>
+                                <p className="text-sm text-gray-500 dark:text-gray-400">
+                                    {highlight.date} · PDF feature
+                                </p>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </section>
 
             {/* Latest Articles */}
             <section 
